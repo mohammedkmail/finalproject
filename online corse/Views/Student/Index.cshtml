@@ -1,0 +1,86 @@
+﻿@model List<Student>
+@{
+    ViewData["Title"] = "Student Directory - CourseFlow";
+}
+
+<div class="container py-5">
+    <div class="glass-panel shadow-lg animate-fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold mb-0">Student Directory</h1>
+                <p class="text-muted">Manage and view all registered students</p>
+            </div>
+            <a asp-controller="Student" asp-action="Add" class="btn btn-primary">
+                <i class="bi bi-person-plus me-2"></i>Add Student
+            </a>
+        </div>
+        
+        <form method="get" asp-controller="Student" asp-action="Search" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="searchKey" class="form-control" placeholder="Search by student name..." value="@ViewContext.HttpContext.Request.Query["searchKey"]" />
+                <button class="btn btn-outline-primary" type="submit">
+                    <i class="bi bi-search me-2"></i>Search
+                </button>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Name</th>
+                        <th>Enrolled Course</th>
+                        <th>GPA</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Student s in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold">#@s.StudentId</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-light rounded-circle p-2 me-3">
+                                        <i class="bi bi-person text-primary"></i>
+                                    </div>
+                                    @s.Name
+                                </div>
+                            </td>
+                            <td>
+                                @if (s.Course != null)
+                                {
+                                    <span class="badge bg-info text-dark">@s.Course.CourseName</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary text-white">None</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="fw-bold text-primary">@s.Average%</div>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="Delete" asp-controller="Student" asp-route-id="@s.StudentId" 
+                                   class="btn btn-outline-danger btn-sm" 
+                                   onclick="return confirm('Are you sure you want to delete this student?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-search fs-1 text-muted mb-3"></i>
+                <h5>No students found</h5>
+                <p class="text-muted">Try adjusting your search criteria</p>
+            </div>
+        }
+    </div>
+</div>

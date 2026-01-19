@@ -1,0 +1,63 @@
+@model Student
+@{
+    ViewData["Title"] = "My Profile - CourseFlow";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="glass-panel shadow-lg animate-fade-in">
+                <div class="text-center mb-5">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="bi bi-person fs-1"></i>
+                    </div>
+                    <h2 class="fw-bold">@Model.Name</h2>
+                    <p class="text-muted">Student Profile</p>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded bg-white h-100">
+                            <label class="small text-muted text-uppercase fw-bold">Student ID</label>
+                            <div class="fs-5 fw-bold">#@Model.StudentId</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 border rounded bg-white h-100">
+                            <label class="small text-muted text-uppercase fw-bold">Academic Performance</label>
+                            <div class="fs-5 fw-bold text-primary">@Model.Average% (GPA)</div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="p-3 border rounded bg-white">
+                            <label class="small text-muted text-uppercase fw-bold">My Subscription</label>
+                            @if (Model.Course != null)
+                            {
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <div>
+                                        <div class="fs-5 fw-bold">@Model.Course.CourseName</div>
+                                        <div class="text-muted small">Instructor: @Model.Course.Instructor</div>
+                                    </div>
+                                    <span class="badge bg-success rounded-pill px-3 py-2">Active</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-muted mt-2">Not enrolled in any course</div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <a asp-action="ChangePassword" class="btn btn-outline-primary px-4">
+                        <i class="bi bi-key me-2"></i>Change Password
+                    </a>
+                    <a asp-action="Welcome" class="btn btn-primary px-4">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

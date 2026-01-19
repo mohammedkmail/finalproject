@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Welcome - CourseFlow";
+}
+
+<section class="hero-section text-center animate-fade-in">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">Master New Skills Online</h1>
+        <p class="lead mb-5 px-5">Join thousands of students learning the latest technologies from expert instructors. Start your journey today with our curated selection of professional courses.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-controller="Student" asp-action="Courses" class="btn btn-light btn-lg px-4 fw-bold text-primary">Browse Courses</a>
+            <a asp-controller="Student" asp-action="Add" class="btn btn-outline-light btn-lg px-4 fw-bold">Get Started</a>
+        </div>
+    </div>
+</section>
+
+<div class="container mb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="main-card p-4 text-center h-100">
+                <i class="bi bi-mortarboard fs-1 text-primary mb-3"></i>
+                <h3 class="fw-bold">Expert Instructors</h3>
+                <p class="text-muted">Learn from industry leaders with years of practical experience in their fields.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="main-card p-4 text-center h-100">
+                <i class="bi bi-clock-history fs-1 text-primary mb-3"></i>
+                <h3 class="fw-bold">Flexible Learning</h3>
+                <p class="text-muted">Study at your own pace with lifetime access to all enrolled course materials.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="main-card p-4 text-center h-100">
+                <i class="bi bi-patch-check fs-1 text-primary mb-3"></i>
+                <h3 class="fw-bold">Certification</h3>
+                <p class="text-muted">Earn certificates of completion to showcase your skills to potential employers.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="glass-panel text-center">
+        <h2 class="fw-bold mb-4">Ready to start?</h2>
+        <p class="mb-4">Create an account now and get access to our exclusive community and resources.</p>
+        <a asp-controller="Student" asp-action="Add" class="btn btn-primary btn-lg px-5">Sign Up Now</a>
+    </div>
+</div>

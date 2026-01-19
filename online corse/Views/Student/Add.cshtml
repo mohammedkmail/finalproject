@@ -1,0 +1,54 @@
+﻿@model Student
+@{
+    ViewData["Title"] = "Sign Up - CourseFlow";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="glass-panel shadow-lg animate-fade-in">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold">Create Account</h2>
+                    <p class="text-muted">Start your transformation today</p>
+                </div>
+                
+                <form asp-action="Add" asp-controller="Student" method="post">
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="Name" class="form-label fw-600">Full Name</label>
+                            <input asp-for="Name" class="form-control" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Average" class="form-label fw-600">Previous GPA / Average</label>
+                            <input asp-for="Average" type="number" step="0.01" min="0" max="100" class="form-control" placeholder="85.5" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CourseId" class="form-label fw-600">Select Initial Course</label>
+                            <select asp-for="CourseId" class="form-select" required>
+                                <option value="">Choose a course...</option>
+                                @foreach (Course c in ViewBag.Courses)
+                                {
+                                    <option value="@c.CourseId">@c.CourseName (@c.CoursePrice ILS)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label fw-600">Password</label>
+                        <input type="password" asp-for="Password" class="form-control" placeholder="Min. 8 characters" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-3 mb-3">Create Student Account</button>
+                    
+                    <div class="text-center">
+                        <p class="text-muted">Already have an account? <a asp-action="Login" class="text-primary fw-bold text-decoration-none">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

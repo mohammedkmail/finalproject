@@ -1,0 +1,41 @@
+@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Available Courses";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Available Courses</h1>
+        <p class="lead">Explore our range of professional courses taught by industry leaders.</p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6 offset-md-3">
+            <form asp-action="Courses" method="get" class="input-group">
+                <input type="text" name="searchKey" class="form-control" placeholder="Search by course name or instructor..." value="@ViewContext.HttpContext.Request.Query["searchKey"]">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-primary">@item.CourseName</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Instructor: @item.Instructor</h6>
+                        <p class="card-text">
+                            Learn from the best in the field. This comprehensive course covers all the essentials of @item.CourseName.
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+                        <span class="fs-4 fw-bold text-success">@item.CoursePrice ILS</span>
+                        <a asp-action="Add" asp-route-selectedCourseId="@item.CourseId" class="btn btn-outline-primary btn-sm">Join Now</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
